@@ -1,0 +1,12 @@
+{
+  /*
+   * 이 파일은 "어떤 설정 파일들을 함께 검사할지"만 알려주는 목차 역할입니다.
+   * 실제 규칙은 tsconfig.app.json(화면 코드)과 tsconfig.node.json(설정 파일)에 들어 있습니다.
+   * 공식 Vite 템플릿과 같은 구조입니다.
+   */
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

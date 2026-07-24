@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    /* src 폴더의 화면 코드(React)를 검사하는 설정입니다. */
+
+    /* 어떤 자바스크립트로 바꿀지, 어떤 기본 기능을 쓸 수 있는지 */
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "useDefineForClassFields": true,
+
+    /* 리액트 JSX 문법을 쓰기 위한 설정 */
+    "jsx": "react-jsx",
+
+    /* Vite가 번들링하므로 tsc는 타입 검사만 합니다 */
+    "noEmit": true,
+    "composite": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+
+    /* 실수를 미리 잡아주는 엄격 모드 */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+
+    /* 타입 검사 결과를 저장해 다음 빌드를 빠르게 합니다 */
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo"
+  },
+  "include": ["src"]
+}

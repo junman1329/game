@@ -1,0 +1,459 @@
+/*
+  전역 스타일 파일입니다.
+  색상·모서리·그림자 같은 "디자인 토큰"을 :root 변수로 정의하고,
+  모든 화면에서 함께 쓰는 공용 클래스(.container, .btn, .card 등)를 모아 둡니다.
+  다른 파일에서는 색상을 직접 적지 말고 여기 있는 변수(var(--...))만 사용하세요.
+*/
+
+/* ===== 1. 디자인 토큰 (여기 값만 바꾸면 앱 전체 색이 바뀝니다) ===== */
+:root {
+  --bg: #0f1116;
+  --surface: #181b23;
+  --surface-2: #20242f;
+  --border: #2b303c;
+  --text: #eef1f6;
+  --text-muted: #98a0b0;
+  --primary: #6c8cff;
+  --primary-strong: #4f6ff0;
+  --danger: #ff6b6b;
+  --success: #3ecf8e;
+  --gold: #ffd166;
+  --silver: #c6ccd8;
+  --bronze: #e08b52;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --maxw: 960px;
+}
+
+/* ===== 2. 리셋 (브라우저 기본 여백을 없애 어디서나 똑같이 보이게 함) ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+li,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all; /* 한글 단어가 어색하게 잘리지 않도록 */
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* 키보드로 이동할 때 어디에 있는지 잘 보이도록 */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ===== 3. 레이아웃 ===== */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* 페이지 본문 영역: 헤더 아래 여백 + 푸터가 아래에 붙도록 */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1 0 auto;
+  padding-top: 20px;
+  padding-bottom: 40px;
+}
+
+/* ===== 4. 헤더 ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(24, 27, 35, 0.92);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 56px;
+}
+
+.site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px; /* 손가락으로 누르기 편한 최소 높이 */
+  padding: 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-nav__link {
+  display: inline-flex; /* 글자를 세로 가운데에 두기 위해 flex 사용 */
+  align-items: center;
+  justify-content: center;
+  min-height: 44px; /* 손가락으로 누르기 편한 최소 높이 */
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.site-nav__link:hover {
+  color: var(--text);
+  background-color: var(--surface-2);
+}
+
+/* 지금 보고 있는 메뉴를 강조 */
+.site-nav__link.is-active {
+  color: var(--text);
+  background-color: var(--primary-strong);
+  border-color: var(--primary);
+}
+
+/* ===== 5. 푸터 ===== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 18px 0 28px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.site-footer p + p {
+  margin-top: 4px;
+}
+
+/* ===== 6. 공용 클래스 ===== */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px; /* 손가락으로 누르기 편한 크기 */
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-2);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.btn:hover {
+  background-color: var(--border);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--primary-strong);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 이용등급 배지 색 (전체이용가 초록 / 12세 파랑 / 15세 주황 / 청불 빨강) */
+.badge-rating-all {
+  color: var(--success);
+  border-color: rgba(62, 207, 142, 0.5);
+  background-color: rgba(62, 207, 142, 0.12);
+}
+
+.badge-rating-12 {
+  color: var(--primary);
+  border-color: rgba(108, 140, 255, 0.5);
+  background-color: rgba(108, 140, 255, 0.12);
+}
+
+.badge-rating-15 {
+  color: var(--bronze);
+  border-color: rgba(224, 139, 82, 0.5);
+  background-color: rgba(224, 139, 82, 0.12);
+}
+
+.badge-rating-18 {
+  color: var(--danger);
+  border-color: rgba(255, 107, 107, 0.5);
+  background-color: rgba(255, 107, 107, 0.12);
+}
+
+/*
+  순위 목록의 카드 한 장입니다. RankCard 컴포넌트가 .card 와 함께 붙여서 씁니다.
+  (여백·정렬은 RankCard 안의 style 로 정해 두었고, 여기서는 마우스를 올렸을 때의
+   반응처럼 CSS로만 할 수 있는 것들을 담당합니다.)
+*/
+.rank-card {
+  overflow: hidden; /* 아주 긴 게임 이름이 카드 밖으로 삐져나오지 않게 합니다 */
+  transition: border-color 0.15s ease, transform 0.05s ease;
+}
+
+.rank-card:hover {
+  border-color: var(--primary);
+}
+
+.rank-card:active {
+  transform: translateY(1px);
+}
+
+/* 카드 왼쪽의 순위 숫자 칸 */
+.rank-number {
+  font-variant-numeric: tabular-nums; /* 숫자 폭을 같게 만들어 줄이 흔들리지 않게 합니다 */
+  user-select: none;
+}
+
+/* 순위 숫자 강조 (1·2·3위) */
+.rank-1 {
+  color: var(--gold);
+}
+
+.rank-2 {
+  color: var(--silver);
+}
+
+.rank-3 {
+  color: var(--bronze);
+}
+
+/* 데이터를 불러오는 중에 보여줄 회색 네모 */
+.skeleton {
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-2);
+  background-image: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    var(--border) 50%,
+    var(--surface-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-move 1.2s ease-in-out infinite;
+  min-height: 16px;
+}
+
+@keyframes skeleton-move {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* 결과가 하나도 없을 때 */
+.empty {
+  padding: 36px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+/* 오류 안내 상자 (흰 화면 대신 항상 이걸 보여 줍니다) */
+.error-box {
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 107, 107, 0.5);
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 107, 107, 0.1);
+  color: var(--danger);
+  font-size: 14px;
+}
+
+/* 안내(샘플 데이터 사용 중 등) 문구 */
+.notice-box {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* 자주 쓰는 작은 도우미 클래스 */
+.text-muted {
+  color: var(--text-muted);
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.page-desc {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 없는 주소로 들어왔을 때 보여줄 안내 */
+.notfound {
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.notfound__code {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+/* ===== 7. PC 화면(가로 768px 이상)에서만 적용 ===== */
+@media (min-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+
+  .site-header__inner {
+    height: 64px;
+  }
+
+  .site-header__logo {
+    font-size: 19px;
+  }
+
+  .site-nav {
+    gap: 8px;
+  }
+
+  .site-nav__link {
+    padding: 8px 16px;
+    font-size: 15px;
+  }
+
+  .app-main {
+    padding-top: 28px;
+    padding-bottom: 56px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .page-title {
+    font-size: 26px;
+  }
+
+  .page-desc {
+    font-size: 14px;
+  }
+
+  .site-footer {
+    font-size: 13px;
+  }
+}
