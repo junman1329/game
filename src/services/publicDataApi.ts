@@ -18,13 +18,17 @@ const CACHE_PREFIX = 'game-ranking:api-cache:';
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 
 /**
- * .env.local 에 넣어 둔 인증키를 읽어옵니다.
- * 참고: 이 GRAC API는 원래 인증키가 없어도 호출됩니다.
- * 다만 수업 규칙상 "키가 없으면 샘플 모드"로 동작해야 해서, 키 값이 있어야 실제 호출을 합니다.
- * (실제 호출을 보고 싶다면 VITE_PUBLIC_DATA_API_KEY 에 아무 값이나 넣으면 됩니다.)
+ * 샘플(예시) 데이터만 쓰도록 강제할지 확인합니다.
+ *
+ * 우리가 쓰는 게임물관리위원회 API는 인증키 없이도 누구나 부를 수 있고,
+ * 브라우저에서 직접 불러도 막히지 않는다는 것을 확인했습니다.
+ * 그래서 아무 설정을 하지 않아도 곧바로 진짜 공공데이터가 보입니다.
+ *
+ * 인터넷이 안 되는 교실이나 발표 리허설처럼 항상 똑같은 화면이 필요할 때만
+ * .env.local 에 VITE_USE_SAMPLE_DATA=true 를 넣어 예시 데이터로 고정하세요.
  */
-function getApiKey(): string {
-  return (import.meta.env.VITE_PUBLIC_DATA_API_KEY ?? '').trim();
+function useSampleDataOnly(): boolean {
+  return (import.meta.env.VITE_USE_SAMPLE_DATA ?? '').trim().toLowerCase() === 'true';
 }
 
 /** 공공데이터 주소를 읽어옵니다. .env 에 없으면 조사해 둔 기본 주소를 씁니다. */
@@ -214,13 +218,14 @@ function mockResult(query: GameQuery, message: string): ApiResult<Game[]> {
 
 /**
  * 게임 목록을 불러옵니다.
- * 1) 키가 없으면 곧바로 샘플 데이터를 돌려줍니다.
- * 2) 키가 있으면 공공데이터를 부르고, 실패하면 샘플 데이터로 대신합니다. (에러를 던지지 않습니다)
+ * 1) 기본은 진짜 공공데이터입니다. (인증키가 필요 없는 API라 설정 없이 바로 됩니다)
+ * 2) 통신에 실패하면 샘플 데이터로 대신 보여 줍니다. (에러를 던지지 않습니다)
+ * 3) VITE_USE_SAMPLE_DATA=true 로 두면 항상 샘플 데이터만 씁니다.
  * @param query 검색어, 플랫폼, 등급, 페이지 정보 (없어도 됩니다)
  */
 export async function fetchGames(query: GameQuery = {}): Promise<ApiResult<Game[]>> {
-  if (getApiKey() === '') {
-    return mockResult(query, '샘플 모드로 보고 있어요. 실제 공공데이터를 보려면 환경변수를 설정해 주세요.');
+  if (useSampleDataOnly()) {
+    return mockResult(query, '샘플 데이터로 고정해 둔 상태예요. (VITE_USE_SAMPLE_DATA=true)');
   }
 
   try {
@@ -274,8 +279,8 @@ export async function fetchGameById(id: string): Promise<ApiResult<Game | null>>
     return { data: null, isMock: true, message: '게임 번호가 없어서 정보를 불러올 수 없습니다.' };
   }
 
-  if (getApiKey() === '') {
-    return findInMock('샘플 모드로 보고 있어요. 실제 공공데이터를 보려면 환경변수를 설정해 주세요.');
+  if (useSampleDataOnly()) {
+    return findInMock('샘플 데이터로 고정해 둔 상태예요. (VITE_USE_SAMPLE_DATA=true)');
   }
 
   try {

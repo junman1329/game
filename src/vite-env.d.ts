@@ -6,8 +6,8 @@
 
 /** .env 파일에 넣는 환경변수 목록 (여기에 적어두면 자동완성이 됩니다) */
 interface ImportMetaEnv {
-  /** 공공데이터포털에서 발급받은 서비스 키 */
-  readonly VITE_PUBLIC_DATA_API_KEY?: string;
+  /** 'true' 로 두면 진짜 공공데이터 대신 예시 데이터만 사용 */
+  readonly VITE_USE_SAMPLE_DATA?: string;
   /** 공공데이터 API 주소 (비워두면 기본값 사용) */
   readonly VITE_PUBLIC_DATA_BASE_URL?: string;
   /** Supabase 프로젝트 URL */
