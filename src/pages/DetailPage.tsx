@@ -8,6 +8,7 @@ import { Link, useParams } from 'react-router-dom';
 import { fetchGameById } from '../services/publicDataApi';
 import { fetchVoteCountsDetailed } from '../services/voteApi';
 import { VoteButton } from '../components/VoteButton';
+import { RatingBadge } from '../components/RatingBadge';
 import type { Game } from '../types/publicData';
 
 /** 정보 한 줄(항목 이름 + 값)을 보여 주는 작은 컴포넌트 */
@@ -221,7 +222,7 @@ export function DetailPage() {
               {game.title}
             </h1>
             <div style={{ marginTop: '6px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-              {game.rating && <span className="badge">{game.rating}</span>}
+              <RatingBadge rating={game.rating} />
               {game.platform && <span className="badge">{game.platform}</span>}
             </div>
           </div>
