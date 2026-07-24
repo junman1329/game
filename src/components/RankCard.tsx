@@ -7,6 +7,7 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import type { RankedGame } from '../types/publicData';
+import { RatingBadge } from './RatingBadge';
 
 /** RankCard가 받는 값 */
 export interface RankCardProps {
@@ -201,12 +202,7 @@ export function RankCard({ game }: RankCardProps) {
                 {game.genre}
               </span>
             )}
-            {game.rating !== '' && (
-              <span className="badge">
-                <span style={srOnlyStyle}>이용등급 </span>
-                {game.rating}
-              </span>
-            )}
+            <RatingBadge rating={game.rating} />
           </span>
         </span>
 

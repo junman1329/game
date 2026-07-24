@@ -148,10 +148,14 @@ export function HomePage() {
 
       {showSampleNotice && (
         <p style={noticeStyle} role="status">
-          샘플 데이터로 보고 있어요.
-          {isMock && ' 공공데이터를 불러오지 못해 미리 준비한 예시 게임을 보여 주고 있어요.'}
-          {!isSupabaseReady && ' 투표는 이 브라우저에만 저장돼요.'}
-          {apiMessage !== '' && ` (${apiMessage})`}
+          {/*
+            예전에는 "샘플 데이터로 보고 있어요."를 항상 먼저 보여 줬는데,
+            진짜 공공데이터가 떠 있는데도 그 문장이 나와서 사실과 달랐습니다.
+            그래서 지금은 해당되는 안내만 골라서 보여 줍니다.
+          */}
+          {isMock && '공공데이터를 불러오지 못해 미리 준비한 예시 게임을 보여 주고 있어요. '}
+          {!isSupabaseReady && '추천 표는 이 브라우저에만 저장돼요. 다른 사람에게는 보이지 않아요. '}
+          {apiMessage !== '' && `(${apiMessage})`}
         </p>
       )}
 

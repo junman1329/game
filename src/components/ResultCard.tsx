@@ -6,6 +6,7 @@
 
 import { Link } from 'react-router-dom';
 import type { Game } from '../types/publicData';
+import { RatingBadge } from './RatingBadge';
 
 export interface ResultCardProps {
   /** 화면에 보여줄 게임 한 개의 정보 */
@@ -25,11 +26,6 @@ function shorten(text: string, maxLength: number): string {
   const clean = text.trim();
   if (clean.length <= maxLength) return clean;
   return clean.slice(0, maxLength) + '...';
-}
-
-/** 청소년이용불가 등급만 눈에 띄는 색으로 표시합니다. */
-function ratingColor(rating: string): string {
-  return rating === '청소년이용불가' ? 'var(--danger)' : 'var(--text-muted)';
 }
 
 export function ResultCard({ game, voteCount }: ResultCardProps) {
@@ -99,11 +95,7 @@ export function ResultCard({ game, voteCount }: ResultCardProps) {
         >
           {game.platform !== '' && <span className="badge">{game.platform}</span>}
           {game.genre !== '' && <span className="badge">{game.genre}</span>}
-          {game.rating !== '' && (
-            <span className="badge" style={{ color: ratingColor(game.rating) }}>
-              {game.rating}
-            </span>
-          )}
+          <RatingBadge rating={game.rating} />
         </div>
 
         {summaryText !== '' && (
